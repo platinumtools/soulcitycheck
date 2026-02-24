@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Soul Compass</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+
+<style>
+body{
+    margin:0;
+    padding:0;
+    font-family:'Poppins',sans-serif;
+    background: radial-gradient(circle at top, #1a0033, #000000 70%);
+    color:#fff;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    min-height:100vh;
+    overflow:hidden;
+}
+body::before{
+    content:'';
+    position:absolute;
+    width:700px;
+    height:700px;
+    background: radial-gradient(circle, rgba(255,215,0,0.15), transparent 70%);
+    animation: floatAura 10s ease-in-out infinite alternate;
+}
+@keyframes floatAura{
+    from{transform:translate(-120px,-60px);}
+    to{transform:translate(120px,90px);}
+}
+.container{
+    background: rgba(255,255,255,0.05);
+    backdrop-filter: blur(20px);
+    border:1px solid rgba(255,215,0,0.3);
+    box-shadow: 0 0 40px rgba(255,215,0,0.2);
+    padding:50px;
+    border-radius:20px;
+    max-width:650px;
+    width:90%;
+    text-align:center;
+    z-index:2;
+    animation: fadeIn 1.2s ease;
+}
+@keyframes fadeIn{
+    from{opacity:0; transform:translateY(20px);}
+    to{opacity:1; transform:translateY(0);}
+}
+h1{
+    font-family:'Cinzel',serif;
+    font-size:2.5em;
+    color:#ffd700;
+    letter-spacing:2px;
+}
+.subtitle{
+    font-weight:300;
+    color:#ddd;
+    margin-bottom:30px;
+}
+input, select{
+    padding:14px;
+    border-radius:8px;
+    border:1px solid rgba(255,215,0,0.5);
+    background:rgba(0,0,0,0.6);
+    color:#fff;
+    margin:10px 0;
+    width:100%;
+    font-size:1em;
+    outline:none;
+    transition:0.3s;
+}
+input:focus, select:focus{
+    box-shadow:0 0 10px #ffd700;
+    border-color:#ffd700;
+}
+.button-start{
+    margin-top:20px;
+    padding:15px 40px;
+    border:none;
+    border-radius:50px;
+    font-size:1.1em;
+    font-weight:500;
+    background:linear-gradient(45deg,#ffd700,#ffae00);
+    color:#000;
+    cursor:pointer;
+    transition:0.4s;
+    box-shadow:0 0 15px rgba(255,215,0,0.6);
+}
+.button-start:hover{
+    transform:scale(1.05);
+    box-shadow:0 0 25px rgba(255,215,0,0.9);
+}
+#scanning-area{
+    display:none;
+    text-align:center;
+}
+.spinner{
+    border:6px solid rgba(255,255,255,0.2);
+    border-top:6px solid #ffd700;
+    border-radius:50%;
+    width:60px;
+    height:60px;
+    animation:spin 1.2s linear infinite;
+    margin:20px auto;
+}
+@keyframes spin{100%{transform:rotate(360deg);}}
+#verification-popup{
+    display:none;
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,0.9);
+    justify-content:center;
+    align-items:center;
+}
+.popup-box{
+    background:rgba(20,0,40,0.95);
+    padding:50px;
+    border-radius:20px;
+    border:2px solid #ffd700;
+    box-shadow:0 0 50px rgba(255,215,0,0.4);
+    max-width:500px;
+    text-align:center;
+}
+.verify-btn{
+    margin-top:25px;
+    padding:16px 35px;
+    font-size:1.2em;
+    border:none;
+    border-radius:50px;
+    background:linear-gradient(45deg,#ff003c,#ff7300);
+    color:#fff;
+    cursor:pointer;
+    transition:0.3s;
+    box-shadow:0 0 20px rgba(255,0,60,0.6);
+}
+.verify-btn:hover{
+    transform:scale(1.08);
+    box-shadow:0 0 35px rgba(255,0,60,1);
+}
+</style>
+</head>
+
+<body>
+
+<div class="container" id="initial-content">
+<h1>MY SOUL COMPASS</h1>
+<p class="subtitle">Each of us has a city that resonates with us on a spiritual level, aligned with our deepest needs, callings, or personality. Expert numerologists, astrologers, and Spiritual practitioners created this free web tool
+     to help you uncover which city reflects your soul, where to live and thrive well with your birth chart.</p>
+     <p>Simply enter your Name, Birth month, Day, and Country of birth below to discover your soul City.!</p>
+
+<!-- NAME TEXT FIELD -->
+<input type="text" id="user-name" placeholder="Enter Your Full Name">
+
+<select id="birth-month">
+<option value="" disabled selected>Select Birth Month</option>
+<option value="1">January</option><option value="2">February</option>
+<option value="3">March</option><option value="4">April</option>
+<option value="5">May</option><option value="6">June</option>
+<option value="7">July</option><option value="8">August</option>
+<option value="9">September</option><option value="10">October</option>
+<option value="11">November</option><option value="12">December</option>
+</select>
+
+<select id="birth-day">
+<option value="" disabled selected>Select Birth Day</option>
+</select>
+
+<select id="birth-country">
+<option value="" disabled selected>Select Country</option>
+<!-- Full UN country list -->
+<option>Afghanistan</option>
+<option>Albania</option>
+<option>Algeria</option>
+<option>Andorra</option>
+<option>Angola</option>
+<option>Antigua and Barbuda</option>
+<option>Argentina</option>
+<option>Armenia</option>
+<option>Australia</option>
+<option>Austria</option>
+<option>Azerbaijan</option>
+<option>Bahamas</option>
+<option>Bahrain</option>
+<option>Bangladesh</option>
+<option>Barbados</option>
+<option>Belarus</option>
+<option>Belgium</option>
+<option>Belize</option>
+<option>Benin</option>
+<option>Bhutan</option>
+<option>Bolivia</option>
+<option>Bosnia and Herzegovina</option>
+<option>Botswana</option>
+<option>Brazil</option>
+<option>Brunei</option>
+<option>Bulgaria</option>
+<option>Burkina Faso</option>
+<option>Burundi</option>
+<option>Cabo Verde</option>
+<option>Cambodia</option>
+<option>Cameroon</option>
+<option>Canada</option>
+<option>Central African Republic</option>
+<option>Chad</option>
+<option>Chile</option>
+<option>China</option>
+<option>Colombia</option>
+<option>Comoros</option>
+<option>Congo</option>
+<option>Costa Rica</option>
+<option>Croatia</option>
+<option>Cuba</option>
+<option>Cyprus</option>
+<option>Czech Republic</option>
+<option>Democratic Republic of the Congo</option>
+<option>Denmark</option>
+<option>Djibouti</option>
+<option>Dominica</option>
+<option>Dominican Republic</option>
+<option>Ecuador</option>
+<option>Egypt</option>
+<option>El Salvador</option>
+<option>Equatorial Guinea</option>
+<option>Eritrea</option>
+<option>Estonia</option>
+<option>Eswatini</option>
+<option>Ethiopia</option>
+<option>Fiji</option>
+<option>Finland</option>
+<option>France</option>
+<option>Gabon</option>
+<option>Gambia</option>
+<option>Georgia</option>
+<option>Germany</option>
+<option>Ghana</option>
+<option>Greece</option>
+<option>Grenada</option>
+<option>Guatemala</option>
+<option>Guinea</option>
+<option>Guinea-Bissau</option>
+<option>Guyana</option>
+<option>Haiti</option>
+<option>Honduras</option>
+<option>Hungary</option>
+<option>Iceland</option>
+<option>India</option>
+<option>Indonesia</option>
+<option>Iran</option>
+<option>Iraq</option>
+<option>Ireland</option>
+<option>Israel</option>
+<option>Italy</option>
+<option>Jamaica</option>
+<option>Japan</option>
+<option>Jordan</option>
+<option>Kazakhstan</option>
+<option>Kenya</option>
+<option>Kiribati</option>
+<option>Kuwait</option>
+<option>Kyrgyzstan</option>
+<option>Laos</option>
+<option>Latvia</option>
+<option>Lebanon</option>
+<option>Lesotho</option>
+<option>Liberia</option>
+<option>Libya</option>
+<option>Liechtenstein</option>
+<option>Lithuania</option>
+<option>Luxembourg</option>
+<option>Madagascar</option>
+<option>Malawi</option>
+<option>Malaysia</option>
+<option>Maldives</option>
+<option>Mali</option>
+<option>Malta</option>
+<option>Marshall Islands</option>
+<option>Mauritania</option>
+<option>Mauritius</option>
+<option>Mexico</option>
+<option>Micronesia</option>
+<option>Moldova</option>
+<option>Monaco</option>
+<option>Mongolia</option>
+<option>Montenegro</option>
+<option>Morocco</option>
+<option>Mozambique</option>
+<option>Myanmar</option>
+<option>Namibia</option>
+<option>Nauru</option>
+<option>Nepal</option>
+<option>Netherlands</option>
+<option>New Zealand</option>
+<option>Nicaragua</option>
+<option>Niger</option>
+<option>Nigeria</option>
+<option>North Korea</option>
+<option>North Macedonia</option>
+<option>Norway</option>
+<option>Oman</option>
+<option>Pakistan</option>
+<option>Palau</option>
+<option>Palestine</option>
+<option>Panama</option>
+<option>Papua New Guinea</option>
+<option>Paraguay</option>
+<option>Peru</option>
+<option>Philippines</option>
+<option>Poland</option>
+<option>Portugal</option>
+<option>Qatar</option>
+<option>Romania</option>
+<option>Russia</option>
+<option>Rwanda</option>
+<option>Saint Kitts and Nevis</option>
+<option>Saint Lucia</option>
+<option>Saint Vincent and the Grenadines</option>
+<option>Samoa</option>
+<option>San Marino</option>
+<option>Sao Tome and Principe</option>
+<option>Saudi Arabia</option>
+<option>Senegal</option>
+<option>Serbia</option>
+<option>Seychelles</option>
+<option>Sierra Leone</option>
+<option>Singapore</option>
+<option>Slovakia</option>
+<option>Slovenia</option>
+<option>Solomon Islands</option>
+<option>Somalia</option>
+<option>South Africa</option>
+<option>South Korea</option>
+<option>South Sudan</option>
+<option>Spain</option>
+<option>Sri Lanka</option>
+<option>Sudan</option>
+<option>Suriname</option>
+<option>Sweden</option>
+<option>Switzerland</option>
+<option>Syria</option>
+<option>Tajikistan</option>
+<option>Tanzania</option>
+<option>Thailand</option>
+<option>Timor-Leste</option>
+<option>Togo</option>
+<option>Tonga</option>
+<option>Trinidad and Tobago</option>
+<option>Tunisia</option>
+<option>Turkey</option>
+<option>Turkmenistan</option>
+<option>Tuvalu</option>
+<option>Uganda</option>
+<option>Ukraine</option>
+<option>United Arab Emirates</option>
+<option>United Kingdom</option>
+<option>United States</option>
+<option>Uruguay</option>
+<option>Uzbekistan</option>
+<option>Vanuatu</option>
+<option>Vatican City</option>
+<option>Venezuela</option>
+<option>Vietnam</option>
+<option>Yemen</option>
+<option>Zambia</option>
+<option>Zimbabwe</option>
+</select>
+
+<button class="button-start" onclick="startScan()">REVEAL MY SOUL CITY</button>
+</div>
+
+<div class="container" id="scanning-area">
+<h2 style="color:#ffd700;">Synchronizing with the Cosmic Flow and Scanning through the lens of your zodiac.....</h2>
+<div class="spinner"></div>
+</div>
+
+<div id="verification-popup">
+<div class="popup-box">
+<h2 style="color:#ffd700;">Your Soul City Has Been Located</h2>
+<p id="personal-message"></p>
+<button class="verify-btn" onclick="redirectUser()">VERIFY NOW</button>
+</div>
+</div>
+
+<script>
+const daySelect=document.getElementById('birth-day');
+for(let i=1;i<=31;i++){
+    let opt=document.createElement('option');
+    opt.value=i;
+    opt.textContent=i;
+    daySelect.appendChild(opt);
+}
+
+let storedName="";
+
+function startScan(){
+    const name=document.getElementById('user-name').value.trim();
+    const month=document.getElementById('birth-month').value;
+    const day=document.getElementById('birth-day').value;
+    const country=document.getElementById('birth-country').value;
+
+    if(!name||!month||!day||!country){
+        alert("Please complete all fields.");
+        return;
+    }
+
+    storedName = name;
+
+    document.getElementById('initial-content').style.display='none';
+    document.getElementById('scanning-area').style.display='block';
+
+    setTimeout(()=>{
+        document.getElementById('scanning-area').style.display='none';
+        document.getElementById('verification-popup').style.display='flex';
+        generatePersonalMessage();
+    },5000);
+}
+
+function generatePersonalMessage(){
+    const message = `${storedName}, There’s a city that resonates with your soul. where you’re destined to flourish, the city that aligns with your spirit — a place where you’re meant to thrive in business, career, work, lovelife and find true happiness. Continue with verification to reveal it now...`;
+    document.getElementById('personal-message').innerText = message;
+}
+
+function redirectUser(){
+    window.location.href="https://singingfiles.com/1877108/";
+}
+</script>
+
+</body>
+</html>
